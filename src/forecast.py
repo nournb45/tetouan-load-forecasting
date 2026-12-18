@@ -59,9 +59,9 @@ def features(df, target):
     idx = df.index
     minute_of_day = idx.hour * 60 + idx.minute
     X["tod_sin"], X["tod_cos"] = np.sin(2 * np.pi * minute_of_day / 1440), np.cos(2 * np.pi * minute_of_day / 1440)
-    X["dow"] = idx.dayofweek
-    X["is_weekend"] = (idx.dayofweek >= 5).astype(int)
-    X["doy_sin"], X["doy_cos"] = np.sin(2 * np.pi * idx.dayofyear / 365), np.cos(2 * np.pi * idx.dayofyear / 365)
+    X["dow"] = idx.day_of_week
+    X["is_weekend"] = (idx.day_of_week >= 5).astype(int)
+    X["doy_sin"], X["doy_cos"] = np.sin(2 * np.pi * idx.day_of_year / 365), np.cos(2 * np.pi * idx.day_of_year / 365)
     return X, y
 
 

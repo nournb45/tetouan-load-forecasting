@@ -1,6 +1,7 @@
-numpy
-pandas
-scikit-learn
-xgboost>=2.0
-matplotlib
-ucimlrepo   # optional: downloads the dataset if the CSV is not in data/
+# Python 3.12. Exact versions used for the reported results.
+numpy==2.5.5
+pandas==3.1.2
+scikit-learn==1.10.0
+xgboost==3.4.1
+matplotlib==3.11.2
+ucimlrepo==0.0.7   # optional: downloads the dataset if the CSV is not in data/

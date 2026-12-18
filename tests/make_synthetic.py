@@ -9,8 +9,8 @@ out.parent.mkdir(parents=True, exist_ok=True)
 t = pd.date_range("2017-01-01", "2017-12-30 23:50", freq="10min")
 rng = np.random.default_rng(0)
 m = t.hour * 60 + t.minute
-base = 30000 + 8000 * np.sin(2 * np.pi * (m - 600) / 1440) - 2000 * (t.dayofweek >= 5)
-temp = 18 + 8 * np.sin(2 * np.pi * (t.dayofyear - 100) / 365) + rng.normal(0, 1, len(t))
+base = 30000 + 8000 * np.sin(2 * np.pi * (m - 600) / 1440) - 2000 * (t.day_of_week >= 5)
+temp = 18 + 8 * np.sin(2 * np.pi * (t.day_of_year - 100) / 365) + rng.normal(0, 1, len(t))
 df = pd.DataFrame({"DateTime": t.strftime("%m/%d/%Y %H:%M"), "Temperature": temp,
                    "Humidity": rng.uniform(40, 90, len(t)), "Wind Speed": rng.uniform(0, 5, len(t)),
                    "general diffuse flows": rng.uniform(0, 500, len(t)), "diffuse flows": rng.uniform(0, 300, len(t)),
