@@ -1,0 +1,6 @@
+numpy
+pandas
+scikit-learn
+xgboost>=2.0
+matplotlib
+ucimlrepo   # optional: downloads the dataset if the CSV is not in data/
