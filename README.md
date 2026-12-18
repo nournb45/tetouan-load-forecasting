@@ -28,7 +28,7 @@ A grid operator plans tomorrow's supply today. This project forecasts the load o
 ![First test week](results/test_week.png)
 ![Feature importance](results/feature_importance.png)
 
-**What I learned:** [TO FILL after the run in your own words. For example, which features mattered most, and on which days (weekends, holidays) the model fails.]
+**What I learned:** Checking the baselines first was the most useful step. XGBoost beats "same time yesterday", but the even simpler "same time last week" rule beats both tree models on all three metrics (891.2 vs 943.3 kW MAE). So most of what this load does tomorrow is already in last week's curve. The feature importances tell the same story: the load lags (1 day, 1 week, 2 days, 1 day + 10 min) carry almost all the gain, and weather from 24 h earlier adds very little. In the first test week the model follows the daily shape well, but it mostly sits above the actual load, and its largest misses come around the switch from Sunday to Monday. My next steps would be to predict the difference from last week's value instead of the raw load, and to add holiday flags and weather forecasts rather than yesterday's weather.
 
 ## How to run
 ```powershell
