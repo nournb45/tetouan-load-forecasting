@@ -1,6 +1,6 @@
 # Day-Ahead Electricity Demand Forecasting, Tetouan City
 
-**24-hour-ahead forecast of city power load at 10-minute resolution: XGBoost reaches [TO FILL] kW MAE ([TO FILL]% MAPE) on Nov–Dec 2017, [TO FILL]% lower error than a same-time-yesterday baseline.**
+**24-hour-ahead forecast of city power load at 10-minute resolution: on Nov–Dec 2017, XGBoost reaches 943.3 kW MAE (3.43% MAPE), 3.5% lower than a same-time-yesterday baseline, but a same-time-last-week baseline is still best at 891.2 kW MAE (3.16% MAPE).**
 
 A grid operator plans tomorrow's supply today. This project forecasts the load of one Tetouan distribution zone **24 hours ahead** and checks honestly whether machine learning beats the simplest rule an operator could use: "tomorrow will look like today".
 
@@ -20,10 +20,10 @@ A grid operator plans tomorrow's supply today. This project forecasts the load o
 ## Results (from `results/metrics.json`)
 | Model (test: Nov–Dec 2017) | MAE (kW) | RMSE (kW) | MAPE |
 |---|---|---|---|
-| Same time yesterday | [TO FILL] | [TO FILL] | [TO FILL]% |
-| Same time last week | [TO FILL] | [TO FILL] | [TO FILL]% |
-| Random Forest | [TO FILL] | [TO FILL] | [TO FILL]% |
-| **XGBoost** | [TO FILL] | [TO FILL] | [TO FILL]% |
+| Same time yesterday | 977.3 | 1468.2 | 3.42% |
+| **Same time last week** | **891.2** | **1229.0** | **3.16%** |
+| Random Forest | 956.4 | 1276.3 | 3.52% |
+| XGBoost | 943.3 | 1251.7 | 3.43% |
 
 ![First test week](results/test_week.png)
 ![Feature importance](results/feature_importance.png)

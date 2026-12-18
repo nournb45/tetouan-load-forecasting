@@ -1,0 +1,63 @@
+{
+  "target": "zone1",
+  "horizon": "24 h ahead, 10-minute steps",
+  "units": "kW (as in the UCI dataset)",
+  "split": {
+    "train_end": "2017-09-30 23:50",
+    "val_end": "2017-10-31 23:50",
+    "rows": {
+      "train": 38304,
+      "val": 4464,
+      "test": 8640
+    }
+  },
+  "test": {
+    "seasonal_naive_day": {
+      "MAE": 977.3094224189814,
+      "RMSE": 1468.182446868819,
+      "MAPE": 3.4179067135626795
+    },
+    "seasonal_naive_week": {
+      "MAE": 891.2359828055556,
+      "RMSE": 1229.047247244346,
+      "MAPE": 3.156109080957813
+    },
+    "random_forest": {
+      "MAE": 956.3887104991579,
+      "RMSE": 1276.2711349279568,
+      "MAPE": 3.518025877448788
+    },
+    "xgboost": {
+      "MAE": 943.3338623046875,
+      "RMSE": 1251.6524577533494,
+      "MAPE": 3.4298934485452017
+    }
+  },
+  "gain_vs_seasonal_naive_day_pct": 3.4764384068046272,
+  "xgboost_best_iteration": 172,
+  "xgboost_device_requested": "cuda",
+  "fit_time_s": {
+    "random_forest_s": 13.738216638565063,
+    "xgboost_s": 3.029479742050171
+  },
+  "features": [
+    "lag_1d",
+    "lag_1d_10m",
+    "lag_2d",
+    "lag_1w",
+    "roll_mean_1d",
+    "roll_max_1d",
+    "roll_std_1d",
+    "temp_lag_1d",
+    "hum_lag_1d",
+    "wind_lag_1d",
+    "gdf_lag_1d",
+    "df_lag_1d",
+    "tod_sin",
+    "tod_cos",
+    "dow",
+    "is_weekend",
+    "doy_sin",
+    "doy_cos"
+  ]
+}
