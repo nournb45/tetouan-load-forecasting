@@ -2,6 +2,7 @@
   "target": "zone1",
   "horizon": "24 h ahead, 10-minute steps",
   "units": "kW (as in the UCI dataset)",
+  "selection_rule": "all choices on validation MAE only; test scored once at the end",
   "split": {
     "train_end": "2017-09-30 23:50",
     "val_end": "2017-10-31 23:50",
@@ -11,53 +12,546 @@
       "test": 8640
     }
   },
+  "validation_caveat": "validation is used for early stopping, tuning and the blend weight, so validation scores of tuned models are optimistic; test is untouched",
+  "val": {
+    "seasonal_naive_day": {
+      "MAE": 1115.905232267025,
+      "RMSE": 1546.842651516049,
+      "MAPE": 3.5003428974894737,
+      "skill_vs_week_pct": 27.0572724406688
+    },
+    "seasonal_naive_week": {
+      "MAE": 1529.837544612455,
+      "RMSE": 2063.634451373738,
+      "MAPE": 4.802858347826897,
+      "skill_vs_week_pct": 0.0
+    },
+    "random_forest": {
+      "MAE": 989.5855332666067,
+      "RMSE": 1337.1783811043006,
+      "MAPE": 3.031237496545911,
+      "skill_vs_week_pct": 35.31433865304353
+    },
+    "xgboost_original": {
+      "MAE": 979.4666559258793,
+      "RMSE": 1315.7271111744872,
+      "MAPE": 3.019163207798681,
+      "skill_vs_week_pct": 35.975773416254995
+    },
+    "xgboost_direct_tuned": {
+      "MAE": 964.3613013194446,
+      "RMSE": 1300.7755725439456,
+      "MAPE": 2.9764788245344254,
+      "skill_vs_week_pct": 36.96315633541726
+    },
+    "xgboost_residual_tuned": {
+      "MAE": 1092.1226075104755,
+      "RMSE": 1459.8388470493774,
+      "MAPE": 3.3944138149224776,
+      "skill_vs_week_pct": 28.611857425218535
+    },
+    "blend": {
+      "MAE": 964.3613013194446,
+      "RMSE": 1300.7755725439456,
+      "MAPE": 2.9764788245344254,
+      "skill_vs_week_pct": 36.96315633541726
+    }
+  },
   "test": {
     "seasonal_naive_day": {
       "MAE": 977.3094224189814,
       "RMSE": 1468.182446868819,
-      "MAPE": 3.4179067135626795
+      "MAPE": 3.4179067135626795,
+      "skill_vs_week_pct": -9.657760825867001
     },
     "seasonal_naive_week": {
       "MAE": 891.2359828055556,
       "RMSE": 1229.047247244346,
-      "MAPE": 3.156109080957813
+      "MAPE": 3.156109080957813,
+      "skill_vs_week_pct": 0.0
     },
     "random_forest": {
-      "MAE": 956.3887104991579,
+      "MAE": 956.3887104991578,
       "RMSE": 1276.2711349279568,
-      "MAPE": 3.518025877448788
+      "MAPE": 3.5180258774487876,
+      "skill_vs_week_pct": -7.3103789513194295
     },
-    "xgboost": {
-      "MAE": 943.3338623046875,
-      "RMSE": 1251.6524577533494,
-      "MAPE": 3.4298934485452017
+    "xgboost_original": {
+      "MAE": 943.3345704002459,
+      "RMSE": 1251.6534570455422,
+      "MAPE": 3.429897231864483,
+      "skill_vs_week_pct": -5.845655763436208
+    },
+    "xgboost_direct_tuned": {
+      "MAE": 899.6454354344618,
+      "RMSE": 1189.051777903003,
+      "MAPE": 3.2130770180170245,
+      "skill_vs_week_pct": -0.9435719373036999
+    },
+    "xgboost_residual_tuned": {
+      "MAE": 955.5994359124963,
+      "RMSE": 1241.7394982728106,
+      "MAPE": 3.4653934811609624,
+      "skill_vs_week_pct": -7.2218194001019365
+    },
+    "blend": {
+      "MAE": 899.6454354344618,
+      "RMSE": 1189.051777903003,
+      "MAPE": 3.2130770180170245,
+      "skill_vs_week_pct": -0.9435719373036999
     }
   },
-  "gain_vs_seasonal_naive_day_pct": 3.4764384068046272,
-  "xgboost_best_iteration": 172,
-  "xgboost_device_requested": "cuda",
-  "fit_time_s": {
-    "random_forest_s": 13.738216638565063,
-    "xgboost_s": 3.029479742050171
+  "selected_on_validation": "xgboost_direct_tuned",
+  "best_non_baseline_on_validation": "xgboost_direct_tuned",
+  "config": {
+    "seasonal_naive_day": {
+      "rule": "load at the same time yesterday"
+    },
+    "seasonal_naive_week": {
+      "rule": "load at the same time last week"
+    },
+    "random_forest": {
+      "features": "v1",
+      "n_estimators": 300,
+      "min_samples_leaf": 3,
+      "note": "original settings, not tuned"
+    },
+    "xgboost_original": {
+      "target": "direct",
+      "features": "v1",
+      "max_depth": 7,
+      "learning_rate": 0.03,
+      "best_iteration": 172,
+      "note": "original settings, not tuned"
+    },
+    "xgboost_direct_tuned": {
+      "target": "direct",
+      "features": "v2",
+      "max_depth": 8,
+      "learning_rate": 0.03,
+      "best_iteration": 188
+    },
+    "xgboost_residual_tuned": {
+      "target": "residual",
+      "features": "v2",
+      "max_depth": 8,
+      "learning_rate": 0.03,
+      "best_iteration": 180
+    },
+    "blend": {
+      "formula": "1.0 * xgboost_direct_tuned + 0.0 * seasonal_naive_week",
+      "weight_on_xgboost": 1.0,
+      "xgboost_component": "xgboost_direct_tuned",
+      "val_MAE_by_weight": {
+        "0.0": 1529.837544612455,
+        "0.1": 1440.1017978308764,
+        "0.2": 1354.8444029349944,
+        "0.3": 1276.8618575586072,
+        "0.4": 1205.9739069920472,
+        "0.5": 1143.1664376061267,
+        "0.6": 1089.0007372849186,
+        "0.7": 1043.9689811068554,
+        "0.8": 1008.0833768748877,
+        "0.9": 981.079775611923,
+        "1.0": 964.3613013194446
+      }
+    }
   },
-  "features": [
-    "lag_1d",
-    "lag_1d_10m",
-    "lag_2d",
-    "lag_1w",
-    "roll_mean_1d",
-    "roll_max_1d",
-    "roll_std_1d",
-    "temp_lag_1d",
-    "hum_lag_1d",
-    "wind_lag_1d",
-    "gdf_lag_1d",
-    "df_lag_1d",
-    "tod_sin",
-    "tod_cos",
-    "dow",
-    "is_weekend",
-    "doy_sin",
-    "doy_cos"
-  ]
+  "tuning": [
+    {
+      "target": "direct",
+      "features": "v1",
+      "max_depth": 4,
+      "learning_rate": 0.03,
+      "best_iteration": 131,
+      "val_MAE": 1002.6445563176243
+    },
+    {
+      "target": "direct",
+      "features": "v1",
+      "max_depth": 4,
+      "learning_rate": 0.1,
+      "best_iteration": 37,
+      "val_MAE": 1019.2076929880712
+    },
+    {
+      "target": "direct",
+      "features": "v1",
+      "max_depth": 6,
+      "learning_rate": 0.03,
+      "best_iteration": 147,
+      "val_MAE": 1002.1571833540547
+    },
+    {
+      "target": "direct",
+      "features": "v1",
+      "max_depth": 6,
+      "learning_rate": 0.1,
+      "best_iteration": 44,
+      "val_MAE": 1031.8895054869513
+    },
+    {
+      "target": "direct",
+      "features": "v1",
+      "max_depth": 8,
+      "learning_rate": 0.03,
+      "best_iteration": 170,
+      "val_MAE": 971.7424930338541
+    },
+    {
+      "target": "direct",
+      "features": "v1",
+      "max_depth": 8,
+      "learning_rate": 0.1,
+      "best_iteration": 50,
+      "val_MAE": 1019.2987627536963
+    },
+    {
+      "target": "direct",
+      "features": "v2",
+      "max_depth": 4,
+      "learning_rate": 0.03,
+      "best_iteration": 144,
+      "val_MAE": 997.931689936996
+    },
+    {
+      "target": "direct",
+      "features": "v2",
+      "max_depth": 4,
+      "learning_rate": 0.1,
+      "best_iteration": 43,
+      "val_MAE": 987.7397758954974
+    },
+    {
+      "target": "direct",
+      "features": "v2",
+      "max_depth": 6,
+      "learning_rate": 0.03,
+      "best_iteration": 161,
+      "val_MAE": 1002.516188891969
+    },
+    {
+      "target": "direct",
+      "features": "v2",
+      "max_depth": 6,
+      "learning_rate": 0.1,
+      "best_iteration": 47,
+      "val_MAE": 994.0660721303764
+    },
+    {
+      "target": "direct",
+      "features": "v2",
+      "max_depth": 8,
+      "learning_rate": 0.03,
+      "best_iteration": 188,
+      "val_MAE": 964.3613013194446
+    },
+    {
+      "target": "direct",
+      "features": "v2",
+      "max_depth": 8,
+      "learning_rate": 0.1,
+      "best_iteration": 46,
+      "val_MAE": 1003.9915134848231
+    },
+    {
+      "target": "residual",
+      "features": "v1",
+      "max_depth": 4,
+      "learning_rate": 0.03,
+      "best_iteration": 483,
+      "val_MAE": 1253.952958653432
+    },
+    {
+      "target": "residual",
+      "features": "v1",
+      "max_depth": 4,
+      "learning_rate": 0.1,
+      "best_iteration": 241,
+      "val_MAE": 1204.0764593497188
+    },
+    {
+      "target": "residual",
+      "features": "v1",
+      "max_depth": 6,
+      "learning_rate": 0.03,
+      "best_iteration": 196,
+      "val_MAE": 1117.33174426291
+    },
+    {
+      "target": "residual",
+      "features": "v1",
+      "max_depth": 6,
+      "learning_rate": 0.1,
+      "best_iteration": 47,
+      "val_MAE": 1130.4270360740213
+    },
+    {
+      "target": "residual",
+      "features": "v1",
+      "max_depth": 8,
+      "learning_rate": 0.03,
+      "best_iteration": 104,
+      "val_MAE": 1127.6067255190708
+    },
+    {
+      "target": "residual",
+      "features": "v1",
+      "max_depth": 8,
+      "learning_rate": 0.1,
+      "best_iteration": 22,
+      "val_MAE": 1098.9473003227395
+    },
+    {
+      "target": "residual",
+      "features": "v2",
+      "max_depth": 4,
+      "learning_rate": 0.03,
+      "best_iteration": 244,
+      "val_MAE": 1180.9342585655634
+    },
+    {
+      "target": "residual",
+      "features": "v2",
+      "max_depth": 4,
+      "learning_rate": 0.1,
+      "best_iteration": 56,
+      "val_MAE": 1224.7770130011907
+    },
+    {
+      "target": "residual",
+      "features": "v2",
+      "max_depth": 6,
+      "learning_rate": 0.03,
+      "best_iteration": 155,
+      "val_MAE": 1146.2304757213974
+    },
+    {
+      "target": "residual",
+      "features": "v2",
+      "max_depth": 6,
+      "learning_rate": 0.1,
+      "best_iteration": 23,
+      "val_MAE": 1152.754542102004
+    },
+    {
+      "target": "residual",
+      "features": "v2",
+      "max_depth": 8,
+      "learning_rate": 0.03,
+      "best_iteration": 180,
+      "val_MAE": 1092.1226075104755
+    },
+    {
+      "target": "residual",
+      "features": "v2",
+      "max_depth": 8,
+      "learning_rate": 0.1,
+      "best_iteration": 22,
+      "val_MAE": 1161.3601632599261
+    }
+  ],
+  "rolling_origin": {
+    "note": "each window repeats the full procedure: fit on train, every choice on its own validation month, then one test score; skill = % MAE improvement vs same time last week",
+    "windows": [
+      {
+        "name": "val_aug_test_sep",
+        "train_end": "2017-07-31 23:50",
+        "val_end": "2017-08-31 23:50",
+        "test_end": "2017-09-30 23:50",
+        "rows": {
+          "train": 29520,
+          "val": 4464,
+          "test": 4320
+        },
+        "selected_on_validation": "xgboost_direct_tuned",
+        "test_skill_vs_week_pct": {
+          "seasonal_naive_day": 28.383541804403368,
+          "seasonal_naive_week": 0.0,
+          "random_forest": 38.658287365493194,
+          "xgboost_original": 35.42698739933897,
+          "xgboost_direct_tuned": 34.22140085676566,
+          "xgboost_residual_tuned": 5.3377053562133625,
+          "blend": 34.22140085676566
+        }
+      },
+      {
+        "name": "val_sep_test_oct",
+        "train_end": "2017-08-31 23:50",
+        "val_end": "2017-09-30 23:50",
+        "test_end": "2017-10-31 23:50",
+        "rows": {
+          "train": 33984,
+          "val": 4320,
+          "test": 4464
+        },
+        "selected_on_validation": "xgboost_direct_tuned",
+        "test_skill_vs_week_pct": {
+          "seasonal_naive_day": 27.0572724406688,
+          "seasonal_naive_week": 0.0,
+          "random_forest": 18.23865622291516,
+          "xgboost_original": 23.704602375720253,
+          "xgboost_direct_tuned": 32.32944249679039,
+          "xgboost_residual_tuned": 13.647755114637828,
+          "blend": 32.32944249679039
+        }
+      },
+      {
+        "name": "main",
+        "train_end": "2017-09-30 23:50",
+        "val_end": "2017-10-31 23:50",
+        "test_end": null,
+        "rows": {
+          "train": 38304,
+          "val": 4464,
+          "test": 8640
+        },
+        "selected_on_validation": "xgboost_direct_tuned",
+        "test_skill_vs_week_pct": {
+          "seasonal_naive_day": -9.657760825867001,
+          "seasonal_naive_week": 0.0,
+          "random_forest": -7.3103789513194295,
+          "xgboost_original": -5.845655763436208,
+          "xgboost_direct_tuned": -0.9435719373036999,
+          "xgboost_residual_tuned": -7.2218194001019365,
+          "blend": -0.9435719373036999
+        }
+      }
+    ],
+    "summary_test_skill_vs_week_pct": {
+      "seasonal_naive_day": {
+        "mean": 15.261017806401723,
+        "std": 21.59048156015295,
+        "min": -9.657760825867001,
+        "max": 28.383541804403368,
+        "n_windows": 3
+      },
+      "seasonal_naive_week": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "n_windows": 3
+      },
+      "random_forest": {
+        "mean": 16.52885487902964,
+        "std": 23.031980727095103,
+        "min": -7.3103789513194295,
+        "max": 38.658287365493194,
+        "n_windows": 3
+      },
+      "xgboost_original": {
+        "mean": 17.76197800387434,
+        "std": 21.26837691806984,
+        "min": -5.845655763436208,
+        "max": 35.42698739933897,
+        "n_windows": 3
+      },
+      "xgboost_direct_tuned": {
+        "mean": 21.869090472084114,
+        "std": 19.77898003594958,
+        "min": -0.9435719373036999,
+        "max": 34.22140085676566,
+        "n_windows": 3
+      },
+      "xgboost_residual_tuned": {
+        "mean": 3.921213690249752,
+        "std": 10.506646543325664,
+        "min": -7.2218194001019365,
+        "max": 13.647755114637828,
+        "n_windows": 3
+      },
+      "blend": {
+        "mean": 21.869090472084114,
+        "std": 19.77898003594958,
+        "min": -0.9435719373036999,
+        "max": 34.22140085676566,
+        "n_windows": 3
+      }
+    }
+  },
+  "leakage_check": {
+    "min_lag_steps": 144,
+    "required_steps": 144,
+    "passed": true
+  },
+  "holidays": {
+    "fixed": {
+      "2017-01-01": "New Year's Day",
+      "2017-01-11": "Proclamation of Independence Manifesto",
+      "2017-05-01": "Labour Day",
+      "2017-07-30": "Throne Day",
+      "2017-08-14": "Oued Ed-Dahab Day",
+      "2017-08-20": "Revolution of the King and the People",
+      "2017-08-21": "Youth Day",
+      "2017-11-06": "Green March",
+      "2017-11-18": "Independence Day"
+    },
+    "religious_approximate": {
+      "2017-06-26": "Eid al-Fitr (day 1)",
+      "2017-06-27": "Eid al-Fitr (day 2)",
+      "2017-09-01": "Eid al-Adha (day 1)",
+      "2017-09-02": "Eid al-Adha (day 2)",
+      "2017-09-22": "Islamic New Year 1439",
+      "2017-12-01": "Mawlid (Prophet's birthday)"
+    }
+  },
+  "xgboost_device": "cuda",
+  "features": {
+    "v1": [
+      "lag_1d",
+      "lag_1d_10m",
+      "lag_2d",
+      "lag_1w",
+      "roll_mean_1d",
+      "roll_max_1d",
+      "roll_std_1d",
+      "temp_lag_1d",
+      "hum_lag_1d",
+      "wind_lag_1d",
+      "gdf_lag_1d",
+      "df_lag_1d",
+      "tod_sin",
+      "tod_cos",
+      "dow",
+      "is_weekend",
+      "doy_sin",
+      "doy_cos"
+    ],
+    "v2": [
+      "lag_1d",
+      "lag_1d_10m",
+      "lag_2d",
+      "lag_1w",
+      "roll_mean_1d",
+      "roll_max_1d",
+      "roll_std_1d",
+      "temp_lag_1d",
+      "hum_lag_1d",
+      "wind_lag_1d",
+      "gdf_lag_1d",
+      "df_lag_1d",
+      "tod_sin",
+      "tod_cos",
+      "dow",
+      "is_weekend",
+      "doy_sin",
+      "doy_cos",
+      "hour_sin",
+      "hour_cos",
+      "minute_of_day",
+      "dow_sin",
+      "dow_cos",
+      "is_holiday",
+      "is_day_before_holiday",
+      "is_day_after_holiday",
+      "holiday_1d_ago",
+      "holiday_1w_ago"
+    ]
+  },
+  "fit_time_s": {
+    "val_aug_test_sep": 42.997377157211304,
+    "val_sep_test_oct": 32.31367301940918,
+    "main": 45.53030228614807
+  }
 }
